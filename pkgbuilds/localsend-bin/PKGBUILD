@@ -7,21 +7,25 @@
 # using the .deb instead of the .tar.gz as it already contains the icons as well as the .desktop file.
 
 pkgname=localsend-bin
-pkgver=1.18.0
+pkgver=1.19.1
 pkgrel=1
 pkgdesc='An open source cross-platform alternative to AirDrop'
 url=https://github.com/localsend/localsend
 arch=('x86_64' 'aarch64')
 license=(Apache-2.0)
-depends=(fuse2 xdg-user-dirs libayatana-appindicator)
+depends=(fuse2 xdg-user-dirs libayatana-appindicator libayatana-indicator)
 conflicts=('localsend')
 provides=('localsend')
 options=(!debug)
 source_x86_64=("${url}/releases/download/v${pkgver}/LocalSend-${pkgver}-linux-x86-64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/LocalSend-${pkgver}-linux-arm-64.deb")
-sha256sums_x86_64=('dae68192ad43a59a68df06454eb5fa4e9a9f86a343fe430165efd8b18863d0f4')
-sha256sums_aarch64=('eb24e724fbdf830c8fb07dfc66b76b8a649923d083278305a63d5d539db4b606')
-_pkgdesktop="localsend_app.desktop"
+sha256sums_x86_64=('18b5973b332144b75470f1a28d51321da33ba698e286211226fe5278a0181ef8')
+sha256sums_aarch64=('de0d03fa5d00d2769009cb9f5457e25bb5268b4ba721cb55327ba965184d6095')
+if [[ $CARCH == aarch64 ]]; then
+	_pkgdesktop="localsend_app.desktop"
+else
+	_pkgdesktop="org.localsend.localsend_app.desktop"
+fi
 
 
 prepare() {
@@ -35,6 +39,7 @@ build() {
 
 	# Adjust .desktop to have it point to the correct icon
 	sed -i -E 's/^Icon=.+/Icon=localsend/' "${srcdir}/usr/share/applications/${_pkgdesktop}"
+
 }
 
 package() {
